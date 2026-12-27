@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0a13"><title>AI Animation Studio</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand"><span class="logo">▶</span><div>AI Animation<br><b>Studio</b></div></div>
+    <nav>
+      <button class="nav active" data-view="home">⌂ <span>Início</span></button>
+      <button class="nav" data-view="projects">▣ <span>Projetos</span></button>
+      <button class="nav" data-view="new">＋ <span>Novo episódio</span></button>
+      <button class="nav" data-view="render">◷ <span>Renderização</span></button>
+      <button class="nav" data-view="settings">⚙ <span>Configurações</span></button>
+    </nav>
+    <div class="sidefoot"><span class="dot"></span> Painel conectado</div>
+  </aside>
+  <main>
+    <header><div><small>ESTÚDIO DE PRODUÇÃO</small><h1 id="pageTitle">Seu espaço criativo</h1></div><span class="avatar">AI</span></header>
+    <section id="home" class="view">
+      <div class="hero">
+        <div><span class="eyebrow">PROJETO EM DESTAQUE</span><h2>Natal: A Ordem<br>dos Guardiões</h2><p>Episódio 1 · O Último Fragmento</p><button class="primary" data-go="new">＋ Criar episódio</button></div>
+        <div class="hero-art">✦<strong>NOÉLIA</strong><small>UM UNIVERSO EM CONSTRUÇÃO</small></div>
+      </div>
+      <div class="stats">
+        <article><small>PROJETOS</small><b id="projectCount">1</b><span>Organizados</span></article>
+        <article><small>JOBS NA FILA</small><b id="jobCount">0</b><span>Renderizações</span></article>
+        <article><small>MODO</small><b>Automático</b><span>Seleção de IA por tarefa</span></article>
+      </div>
+      <div class="sectionhead"><h2>Fluxo de produção</h2><span class="muted">Visão geral</span></div>
+      <div class="pipeline"><div>01 <b>Roteiro</b><small>Entrada</small></div><i>→</i><div>02 <b>Planejamento</b><small>Agente IA</small></div><i>→</i><div>03 <b>Blender</b><small>3D / Render</small></div><i>→</i><div>04 <b>Vídeo</b><small>Finalização</small></div></div>
+      <div class="sectionhead"><h2>Atividade recente</h2><button class="link" data-go="render">Ver fila →</button></div>
+      <div id="recentJobs" class="empty">Ainda não há trabalhos. Crie um episódio para testar o fluxo.</div>
+    </section>
+    <section id="projects" class="view hidden">
+      <div class="sectionhead"><h2>Projetos</h2><button class="primary" data-go="new">＋ Novo</button></div>
+      <article class="projectcard"><div class="projectthumb">❄ ✦</div><div><b>Natal: A Ordem dos Guardiões</b><p class="muted">Episódio 1 · O Último Fragmento</p><span class="tag">Projeto de demonstração</span></div></article>
+    </section>
+    <section id="new" class="view hidden">
+      <div class="formcard">
+        <span class="eyebrow">NOVA PRODUÇÃO</span><h2>Transforme seu roteiro em cenas</h2>
+        <label>Nome do projeto<input id="project" value="Natal: A Ordem dos Guardiões"></label>
+        <label>Nome do episódio<input id="episode" value="O Último Fragmento"></label>
+        <label>Roteiro / descrição das cenas<textarea id="script" rows="7" placeholder="Cole o roteiro aqui. Descreva as cenas, ações e falas...">Cena 1 — A Queda em Noélia: Nicolau está ajoelhado nas ruínas de uma cidadela durante uma nevasca. Correntes de gelo o prendem. Um fragmento dourado brilha em seu peito.</textarea></label>
+        <div class="two">
+          <label>Formato<select id="format"><option value="9:16">Vertical 9:16</option><option value="16:9">Horizontal 16:9</option></select></label>
+          <label>Qualidade inicial<select id="quality"><option value="preview">Preview econômico</option><option value="standard">Padrão</option><option value="high">Alta (mais cara)</option></select></label>
+        </div>
+        <p class="hint">Na versão inicial, o painel cria um trabalho de demonstração. A conexão com provedores de IA e servidores Blender será ativada quando você configurar as credenciais e a infraestrutura.</p>
+        <button id="createJob" class="primary wide">✦ Planejar produção</button><div id="formMessage" class="message"></div>
+      </div>
+    </section>
+    <section id="render" class="view hidden">
+      <div class="sectionhead"><h2>Fila de produção</h2><button id="refresh" class="secondary">Atualizar</button></div>
+      <div id="jobs" class="empty">Carregando trabalhos...</div>
+    </section>
+    <section id="settings" class="view hidden">
+      <div class="formcard"><span class="eyebrow">CONFIGURAÇÃO</span><h2>Conexões e custos</h2>
+      <div class="setting"><b>Modo de execução</b><span class="tag">Demonstração local</span><p>O painel funciona sem chaves de API. Nenhum serviço pago é chamado nesta versão.</p></div>
+      <div class="setting"><b>Seleção automática de IA</b><p>Planejada para escolher provedores por tarefa, preço, qualidade e disponibilidade.</p></div>
+      <div class="setting"><b>Blender remoto</b><p>O backend já possui um ponto de integração para enviar jobs a um worker Blender. É necessário configurar um servidor de renderização antes de renderizar cenas reais.</p></div>
+      <div class="setting"><b>Segurança</b><p>Chaves de API devem ficar somente no servidor, nunca no navegador ou no tablet.</p></div>
+      </div>
+    </section>
+    <footer>AI Animation Studio · Protótipo v1 · Feito para telas touch</footer>
+  </main>
+</div>
+<script src="app.js"></script>
+</body></html>
