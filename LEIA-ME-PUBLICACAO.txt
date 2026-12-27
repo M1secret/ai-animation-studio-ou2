@@ -1,0 +1,26 @@
+# AI Animation Studio — publicação gratuita no GitHub Pages
+
+Esta é a versão estática do protótipo, preparada para GitHub Pages e uso no Xiaomi Pad 7.
+
+## Publicar pelo navegador do tablet
+1. Extraia este ZIP no tablet (ou em um gerenciador de arquivos).
+2. No GitHub, crie um repositório chamado `ai-animation-studio`.
+3. Deixe o repositório **Public** para usar GitHub Pages no plano gratuito.
+4. Abra o repositório > **Add file** > **Upload files**.
+5. Envie os arquivos que estão dentro desta pasta, diretamente para a raiz do repositório: `index.html`, `styles.css`, `app.js`, `manifest.webmanifest` e `sw.js`.
+6. Vá em **Settings** > **Pages**. Em **Build and deployment**, escolha **Deploy from a branch**, branch `main`, pasta `/ (root)` e salve.
+7. Aguarde o GitHub mostrar o endereço publicado na seção Pages.
+
+## O que funciona
+- Painel responsivo para celular/tablet.
+- Navegação entre áreas.
+- Formulário para registrar episódios.
+- Lista de trabalhos salva no armazenamento local do navegador.
+- PWA básica (pode ser adicionada à tela inicial).
+
+## Limitações honestas
+- Os projetos ficam salvos somente no navegador/dispositivo onde foram criados; limpar os dados do navegador pode apagá-los.
+- Esta versão NÃO chama Claude, outros provedores, Blender ou renderização em nuvem.
+- Não coloque chaves de API no JavaScript público. Uma integração real com IA exige backend seguro; o plano inicial é continuar sem serviços pagos.
+
+GitHub Pages hospeda somente a interface estática.
