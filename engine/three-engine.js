@@ -8,11 +8,11 @@ if (host) {
   try {
     const scene = new THREE.Scene();
     scene.background = new THREE.Color(0x17152a);
-    scene.fog = new THREE.Fog(0x17152a, 12, 45);
+    scene.fog = new THREE.Fog(0x17152a, 12, 65);
 
-    const camera = new THREE.PerspectiveCamera(38, 9 / 16, 0.1, 500);
-    camera.position.set(0, 2.8, 6.8);
-    camera.lookAt(0, 1.35, 0);
+    const camera = new THREE.PerspectiveCamera(38, 9 / 16, 0.1, 100);
+    camera.position.set(0, 2.8, 7.5);
+    camera.lookAt(0, 1.4, 0);
 
     const renderer = new THREE.WebGLRenderer({
       antialias: true,
@@ -45,6 +45,9 @@ if (host) {
     scene.add(rim);
 
     // CENÁRIO
+    const world = new THREE.Group();
+    scene.add(world);
+
     const floor = new THREE.Mesh(
       new THREE.PlaneGeometry(30, 300),
       new THREE.MeshStandardMaterial({
@@ -54,13 +57,35 @@ if (host) {
     );
 
     floor.rotation.x = -Math.PI / 2;
-    floor.position.set(0, -0.04, 140);
+    floor.position.set(0, -0.04, -140);
     floor.receiveShadow = true;
-    scene.add(floor);
+    world.add(floor);
 
+    // LINHAS DO CHÃO
     const grid = new THREE.GridHelper(18, 18, 0x65518c, 0x37304e);
     grid.position.y = -0.025;
-    scene.add(grid);
+    world.add(grid);
+
+    // MARCADORES PARA DAR SENSAÇÃO DE PROFUNDIDADE
+    const markers = [];
+
+    for (let i = 0; i < 30; i++) {
+      const marker = new THREE.Mesh(
+        new THREE.BoxGeometry(0.12, 0.025, 0.8),
+        new THREE.MeshStandardMaterial({
+          color: i % 2 === 0 ? 0x65518c : 0x37304e
+        })
+      );
+
+      marker.position.set(
+        i % 2 === 0 ? -2.2 : 2.2,
+        0,
+        -i * 8
+      );
+
+      world.add(marker);
+      markers.push(marker);
+    }
 
     // MATERIAIS
     function material(color, roughness = 0.65) {
@@ -97,7 +122,6 @@ if (host) {
     const avatar = new THREE.Group();
     scene.add(avatar);
 
-    // TRONCO
     const torso = new THREE.Group();
     torso.position.y = 1.42;
     avatar.add(torso);
@@ -124,10 +148,9 @@ if (host) {
     const mouth = new THREE.Group();
     mouth.position.set(0, 0.17, 0.31);
     neck.add(mouth);
-
     box(mouth, 0.12, 0.025, 0.025, mouthMat);
 
-    // BRAÇOS ARTICULADOS
+    // BRAÇOS
     function createArm(x) {
       const pivot = new THREE.Group();
       pivot.position.set(x, 0.35, 0);
@@ -142,7 +165,7 @@ if (host) {
     const armL = createArm(-0.51);
     const armR = createArm(0.51);
 
-    // PERNAS ARTICULADAS
+    // PERNAS
     function createLeg(x) {
       const pivot = new THREE.Group();
       pivot.position.set(x, 0.96, 0);
@@ -157,11 +180,11 @@ if (host) {
     const legL = createLeg(-0.22);
     const legR = createLeg(0.22);
 
-    // OBJETOS DO CENÁRIO
+    // OBJETOS DECORATIVOS
     const props = new THREE.Group();
     scene.add(props);
 
-    for (let i = 0; i < 5; i++) {
+    for (let i = 0; i < 12; i++) {
       const orb = new THREE.Mesh(
         new THREE.IcosahedronGeometry(0.08, 0),
         new THREE.MeshStandardMaterial({
@@ -172,9 +195,9 @@ if (host) {
       );
 
       orb.position.set(
-        Math.sin(i * 1.8) * 1.7,
+        Math.sin(i * 1.8) * 2.5,
         0.5 + (i % 3) * 0.65,
-        Math.cos(i * 1.8) * 1.1 - 1
+        -i * 7 - 5
       );
 
       props.add(orb);
@@ -201,12 +224,13 @@ if (host) {
     let lastUpdate = 0;
     let lastTimelineTime = 0;
     let travelDistance = 0;
+    let walkPhase = 0;
 
     const smooth = (current, target, speed, delta) => {
       return THREE.MathUtils.damp(current, target, speed, delta);
     };
 
-    // IDENTIFICADOR DE AÇÕES
+    // IDENTIFICA A AÇÃO
     function identifyAction(clip) {
       const raw = [
         clip.action,
@@ -225,17 +249,23 @@ if (host) {
       return 'idle';
     }
 
-    // ANIMAÇÃO CORPORAL
+    // MOVIMENTO DO PERSONAGEM
     function updateAnimation(t, action, delta) {
       const moving = action === 'walk' || action === 'run';
       const running = action === 'run';
 
-      const speed = running ? 11 : 7;
-      const swing = running ? 0.9 : 0.58;
+      const speed = running ? 10 : 7;
+      const swing = running ? 0.85 : 0.55;
 
-      const cycle = Math.sin(t * speed);
+      if (moving) {
+        walkPhase += speed * delta;
+      }
+
+      const cycle = Math.sin(walkPhase);
+      const opposite = Math.sin(walkPhase + Math.PI);
+
       const bob = moving
-        ? Math.abs(Math.sin(t * speed)) * (running ? 0.09 : 0.045)
+        ? Math.abs(Math.sin(walkPhase * 2)) * 0.045
         : 0;
 
       let targetArmL = 0;
@@ -244,16 +274,17 @@ if (host) {
       let targetLegR = 0;
       let targetHeadX = 0;
       let targetHeadY = 0;
-      let targetBodyZ = 0;
-      let targetMouth = 0;
       let targetJump = 0;
+      let targetBodyZ = 0;
 
       if (moving) {
         targetArmL = cycle * swing;
-        targetArmR = -cycle * swing;
-        targetLegL = -cycle * swing;
+        targetArmR = opposite * swing;
+
+        targetLegL = opposite * swing;
         targetLegR = cycle * swing;
-        targetBodyZ = running ? -0.1 : 0;
+
+        targetBodyZ = running ? -0.07 : 0;
       }
 
       if (action === 'jump') {
@@ -266,7 +297,9 @@ if (host) {
         targetArmR = Math.sin(t * 3) * 0.35 - 0.4;
         targetArmL = Math.sin(t * 2.4) * 0.18;
         targetHeadY = Math.sin(t * 1.8) * 0.12;
-        targetMouth = Math.abs(Math.sin(t * 9));
+        mouth.scale.y = 0.5 + Math.abs(Math.sin(t * 9));
+      } else {
+        mouth.scale.y = smooth(mouth.scale.y, 0.3, 14, delta);
       }
 
       if (action === 'wave') {
@@ -281,29 +314,24 @@ if (host) {
         targetJump = Math.abs(Math.sin(t * 4)) * 0.12;
       }
 
-      // BRAÇOS
       armL.rotation.x = smooth(armL.rotation.x, targetArmL, 9, delta);
       armR.rotation.x = smooth(armR.rotation.x, targetArmR, 9, delta);
 
-      // PERNAS
       legL.rotation.x = smooth(legL.rotation.x, targetLegL, 10, delta);
       legR.rotation.x = smooth(legR.rotation.x, targetLegR, 10, delta);
 
-      // CABEÇA
       neck.rotation.x = smooth(neck.rotation.x, targetHeadX, 6, delta);
       neck.rotation.y = smooth(neck.rotation.y, targetHeadY, 6, delta);
 
-      // TRONCO
       torso.rotation.z = smooth(torso.rotation.z, targetBodyZ, 7, delta);
 
       torso.rotation.x = smooth(
         torso.rotation.x,
-        moving ? Math.sin(t * speed * 2) * 0.025 : 0,
+        moving ? Math.sin(walkPhase * 2) * 0.025 : 0,
         5,
         delta
       );
 
-      // MOVIMENTO VERTICAL
       avatar.position.y = smooth(
         avatar.position.y,
         bob + targetJump,
@@ -311,74 +339,13 @@ if (host) {
         delta
       );
 
-      // BOCA
-      mouth.scale.y = smooth(
-        mouth.scale.y,
-        action === 'talk' ? 0.5 + targetMouth : 0.3,
-        14,
-        delta
-      );
-
-      // REPOUSO NATURAL
       if (action === 'idle') {
         torso.rotation.x = Math.sin(t * 1.5) * 0.018;
-        neck.rotation.y += Math.sin(t * 1.2) * 0.001;
       }
     }
 
-    // CÂMERA QUE ACOMPANHA O PERSONAGEM
-    function updateCamera(t, action, delta) {
-      let targetY = 2.8;
-      let targetZ = 6.8;
-      let targetFov = 38;
-
-      if (action === 'run' || action === 'walk') {
-        targetZ = 7.5;
-      }
-
-      if (action === 'talk' || action === 'wave') {
-        targetZ = 5.9;
-        targetFov = 34;
-      }
-
-      if (action === 'react' || action === 'jump') {
-        targetY = 3.1;
-        targetZ = 6.2;
-      }
-
-      camera.position.y = smooth(
-        camera.position.y,
-        targetY,
-        3,
-        delta
-      );
-
-      camera.position.z = smooth(
-        camera.position.z,
-        avatar.position.z + targetZ,
-        3,
-        delta
-      );
-
-      camera.position.x = smooth(
-        camera.position.x,
-        avatar.position.x + Math.sin(t * 0.25) * 0.12,
-        3,
-        delta
-      );
-
-      camera.fov = smooth(camera.fov, targetFov, 3, delta);
-      camera.updateProjectionMatrix();
-
-      camera.lookAt(
-        avatar.position.x,
-        1.4,
-        avatar.position.z
-      );
-    }
-
-    // DESLOCAMENTO REAL
-    function updateMovement(action, delta) {
+    // CENÁRIO SE MOVENDO PARA TRÁS
+    function updateWorld(action, delta) {
       let speed = 0;
 
       if (action === 'walk') speed = 0.8;
@@ -386,13 +353,48 @@ if (host) {
 
       travelDistance += speed * delta;
 
-      avatar.position.z = travelDistance;
+      // Movimento contínuo dos objetos do cenário
+      world.position.z = travelDistance % 8;
 
-      // O grid acompanha o personagem
-      grid.position.z = Math.floor(travelDistance / 18) * 18;
+      props.position.z = travelDistance % 7;
+
+      // Marcadores são reposicionados para manter o cenário contínuo
+      markers.forEach(marker => {
+        const relativeZ = marker.position.z + world.position.z;
+
+        if (relativeZ > 8) {
+          marker.position.z -= 240;
+        }
+      });
     }
 
-    // API DO MOTOR
+    // CÂMERA FIXA
+    function updateCamera(t, action, delta) {
+      let targetY = 2.8;
+      let targetZ = 7.5;
+      let targetFov = 38;
+
+      if (action === 'talk' || action === 'wave') {
+        targetZ = 6.2;
+        targetFov = 34;
+      }
+
+      if (action === 'react' || action === 'jump') {
+        targetY = 3.1;
+        targetZ = 7;
+      }
+
+      camera.position.x = smooth(camera.position.x, 0, 5, delta);
+      camera.position.y = smooth(camera.position.y, targetY, 3, delta);
+      camera.position.z = smooth(camera.position.z, targetZ, 3, delta);
+
+      camera.fov = smooth(camera.fov, targetFov, 3, delta);
+      camera.updateProjectionMatrix();
+
+      camera.lookAt(0, 1.4, 0);
+    }
+
+    // MOTOR PRINCIPAL
     window.ScenePreview = {
       available: true,
 
@@ -400,35 +402,31 @@ if (host) {
         const t = Number(time) || 0;
 
         const now = performance.now() / 1000;
-
         const delta = lastUpdate
           ? Math.min(now - lastUpdate, 0.05)
           : 0.016;
 
         lastUpdate = now;
 
-        // REINICIA O DESLOCAMENTO QUANDO A TIMELINE VOLTA AO INÍCIO
+        // REINICIA AO VOLTAR AO INÍCIO DA TIMELINE
         if (t < lastTimelineTime - 0.5) {
           travelDistance = 0;
-          avatar.position.z = 0;
+          walkPhase = 0;
+          world.position.z = 0;
+          props.position.z = 0;
+
+          markers.forEach((marker, i) => {
+            marker.position.z = -i * 8;
+          });
         }
 
         lastTimelineTime = t;
 
-        const action = identifyAction(clip);
-        currentAction = action;
+        currentAction = identifyAction(clip);
 
-        // DESLOCAMENTO
-        updateMovement(currentAction, delta);
-
-        // ANIMAÇÃO
+        updateWorld(currentAction, delta);
         updateAnimation(t, currentAction, delta);
-
-        // CÂMERA
         updateCamera(t, currentAction, delta);
-
-        // CENÁRIO
-        props.rotation.y = t * 0.18;
 
         renderer.render(scene, camera);
       },
@@ -447,9 +445,17 @@ if (host) {
 
       reset() {
         travelDistance = 0;
+        walkPhase = 0;
         lastTimelineTime = 0;
+
+        world.position.z = 0;
+        props.position.z = 0;
         avatar.position.set(0, 0, 0);
-        grid.position.z = 0;
+
+        markers.forEach((marker, i) => {
+          marker.position.z = -i * 8;
+        });
+
         renderer.render(scene, camera);
       }
     };
@@ -457,13 +463,11 @@ if (host) {
     window.ScenePreview.update(0, { action: 'idle' });
 
     if (status) {
-      status.textContent = 'Motor 3D ativo • Animação com deslocamento';
+      status.textContent = 'Motor 3D ativo • Cenário contínuo';
     }
 
   } catch (err) {
-    if (status) {
-      status.textContent = 'Falha ao iniciar';
-    }
+    if (status) status.textContent = 'Falha ao iniciar';
 
     host.innerHTML =
       '<div class="engine-fallback">Não foi possível iniciar o motor 3D. Verifique a conexão e recarregue a página.</div>';
