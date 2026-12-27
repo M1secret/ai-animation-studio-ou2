@@ -5,3 +5,113 @@
 .editor-layout{display:grid;grid-template-columns:minmax(240px,.82fr) minmax(300px,1.18fr);gap:14px;margin:14px 0}.preview-panel,.timeline-panel{background:#100f1b;border:1px solid var(--line);border-radius:15px;padding:13px;min-width:0}.preview-top,.timeline-toolbar,.inspector-title,.preview-controls{display:flex;align-items:center;justify-content:space-between;gap:8px}.preview-top{margin-bottom:10px}.engine-pill{font-size:10px;color:var(--green);border:1px solid #315c48;padding:5px 8px;border-radius:20px}.scene-viewport{width:100%;height:clamp(300px,55vw,520px);max-height:520px;aspect-ratio:9/16;background:#17152a;border-radius:11px;overflow:hidden;display:grid;place-items:center}.scene-viewport canvas{display:block;width:100%;height:100%}.engine-fallback{padding:20px;text-align:center;color:var(--muted);font-size:13px}.preview-controls{justify-content:flex-start;flex-wrap:wrap;margin-top:10px}.preview-controls .muted{margin-left:auto;font-variant-numeric:tabular-nums}.timeline-toolbar{margin-bottom:12px}.timeline-toolbar b{font-size:14px}.timeline-ruler{display:flex;justify-content:space-between;color:var(--muted);font-size:10px;padding:5px 2px}.timeline-track{display:flex;gap:6px;min-height:82px;overflow-x:auto;padding:4px 0 10px}.scene-clip{min-width:100px;max-width:230px;min-height:68px;text-align:left;display:flex;flex-direction:column;justify-content:center;gap:7px;padding:9px;border:1px solid #554275;border-radius:9px;background:linear-gradient(145deg,#30234b,#1b1930);color:#f5efff;cursor:pointer;overflow:hidden}.scene-clip.selected{border:2px solid #b99aff;background:linear-gradient(145deg,#49346e,#26203b)}.scene-clip b{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.scene-clip small{font-size:10px;color:#c4bad9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.scene-inspector{border-top:1px solid var(--line);padding-top:10px;margin-top:6px}.scene-inspector label{font-size:11px;margin:9px 0}.scene-inspector input,.scene-inspector textarea{font-size:12px;padding:9px;margin-top:5px}.inspector-title{font-size:13px;margin-bottom:6px}.inspector-buttons{display:flex;gap:5px}.inspector-buttons button{border:1px solid var(--line);border-radius:7px;background:#252039;color:white;padding:6px 9px;cursor:pointer}.inspector-buttons button:disabled{opacity:.35}.inspector-buttons .danger{color:#ff9a9a}.timeline-actions{border-top:1px solid var(--line);margin-top:10px;padding-top:10px}.timeline-actions label{font-size:11px}.timeline-actions input[type=range]{padding:0;accent-color:#a879ff}.timeline-actions .message{font-size:11px}.workflow-step.locked{opacity:.42;pointer-events:none}.workflow-step.locked button,.workflow-step.locked input{pointer-events:none}
 @media(max-width:850px){.editor-layout{grid-template-columns:1fr}.scene-viewport{height:420px;max-height:420px;max-width:310px;margin:0 auto}.preview-panel{display:flex;flex-direction:column}.preview-controls{max-width:310px;width:100%;margin:10px auto 0}.timeline-panel{overflow:hidden}}
 @media(max-width:430px){.scene-viewport{height:380px;max-height:380px}.timeline-toolbar{align-items:flex-start;flex-direction:column}.preview-controls .muted{width:100%;margin-left:0}}
+
+/* ===== AI ANIMATION STUDIO - TIMELINE EDITOR ===== */
+
+#timelineScenes {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 12px 0;
+}
+
+.timeline-scene {
+  background: #1b1930;
+  border: 1px solid #393251;
+  border-radius: 12px;
+  padding: 13px;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.timeline-scene.selected {
+  border-color: #a879ff;
+  background: #29203f;
+}
+
+.scene-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.scene-top span {
+  color: #f6bd55;
+  font-size: 12px;
+}
+
+.timeline-scene p {
+  color: #aaa4c0;
+  font-size: 12px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.scene-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.scene-actions button,
+#saveScene {
+  background: #302746;
+  border: 1px solid #51436f;
+  color: white;
+  padding: 8px 11px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.scene-actions button:hover,
+#saveScene:hover {
+  background: #60438c;
+}
+
+#sceneEditor {
+  background: #171426;
+  border: 1px solid #393251;
+  border-radius: 12px;
+  padding: 14px;
+  margin-top: 14px;
+}
+
+#sceneEditor h3 {
+  font-size: 15px;
+  margin: 0 0 12px;
+}
+
+#sceneEditor label {
+  display: block;
+  margin: 12px 0;
+}
+
+#sceneEditor input,
+#sceneEditor textarea {
+  width: 100%;
+  background: #0e0d18;
+  color: white;
+  border: 1px solid #403858;
+  border-radius: 8px;
+  padding: 10px;
+}
+
+#saveScene {
+  width: 100%;
+  background: linear-gradient(120deg,#9b5cff,#6d35d5);
+  padding: 11px;
+  font-weight: bold;
+}
+
+@media(max-width:850px) {
+  #sceneEditor {
+    margin-bottom: 12px;
+  }
+
+  .scene-actions button {
+    flex: 1;
+  }
+}
