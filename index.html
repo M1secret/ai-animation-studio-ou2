@@ -3,8 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b0a13"><title>AI Animation Studio</title>
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="styles.css">
+<link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="styles.css">
 </head>
 <body>
 <div class="app">
@@ -14,60 +13,49 @@
       <button class="nav active" data-view="home">⌂ <span>Início</span></button>
       <button class="nav" data-view="projects">▣ <span>Projetos</span></button>
       <button class="nav" data-view="new">＋ <span>Novo episódio</span></button>
-      <button class="nav" data-view="render">◷ <span>Renderização</span></button>
+      <button class="nav" data-view="render">◷ <span>Produção</span></button>
       <button class="nav" data-view="settings">⚙ <span>Configurações</span></button>
     </nav>
-    <div class="sidefoot"><span class="dot"></span> Painel conectado</div>
+    <div class="sidefoot"><span class="dot"></span> Motor local no navegador</div>
   </aside>
   <main>
     <header><div><small>ESTÚDIO DE PRODUÇÃO</small><h1 id="pageTitle">Seu espaço criativo</h1></div><span class="avatar">AI</span></header>
     <section id="home" class="view">
-      <div class="hero">
-        <div><span class="eyebrow">PROJETO EM DESTAQUE</span><h2>Natal: A Ordem<br>dos Guardiões</h2><p>Episódio 1 · O Último Fragmento</p><button class="primary" data-go="new">＋ Criar episódio</button></div>
-        <div class="hero-art">✦<strong>NOÉLIA</strong><small>UM UNIVERSO EM CONSTRUÇÃO</small></div>
-      </div>
-      <div class="stats">
-        <article><small>PROJETOS</small><b id="projectCount">1</b><span>Organizados</span></article>
-        <article><small>JOBS NA FILA</small><b id="jobCount">0</b><span>Renderizações</span></article>
-        <article><small>MODO</small><b>Automático</b><span>Seleção de IA por tarefa</span></article>
-      </div>
-      <div class="sectionhead"><h2>Fluxo de produção</h2><span class="muted">Visão geral</span></div>
-      <div class="pipeline"><div>01 <b>Roteiro</b><small>Entrada</small></div><i>→</i><div>02 <b>Planejamento</b><small>Agente IA</small></div><i>→</i><div>03 <b>Blender</b><small>3D / Render</small></div><i>→</i><div>04 <b>Vídeo</b><small>Finalização</small></div></div>
-      <div class="sectionhead"><h2>Atividade recente</h2><button class="link" data-go="render">Ver fila →</button></div>
-      <div id="recentJobs" class="empty">Ainda não há trabalhos. Crie um episódio para testar o fluxo.</div>
+      <div class="hero"><div><span class="eyebrow">ESTÚDIO DE ANIMAÇÃO 3D</span><h2>Do roteiro à<br>cena animada</h2><p>Crie episódios com narração própria e edição por timeline.</p><button class="primary" data-go="new">＋ Criar episódio</button></div><div class="hero-art">✦<strong>STUDIO 3D</strong><small>THREE.JS · BROWSER</small></div></div>
+      <div class="stats"><article><small>PROJETOS</small><b id="projectCount">0</b><span>Salvos neste dispositivo</span></article><article><small>EPISÓDIOS</small><b id="jobCount">0</b><span>Em planejamento</span></article><article><small>MOTOR 3D</small><b>Three.js</b><span>Processamento no navegador</span></article></div>
+      <div class="sectionhead"><h2>Fluxo de produção</h2><span class="muted">Etapas do episódio</span></div>
+      <div class="pipeline"><div>01 <b>Roteiro</b><small>Escrever e aprovar</small></div><i>→</i><div>02 <b>Áudio</b><small>Importar narração</small></div><i>→</i><div>03 <b>Timeline</b><small>Editar cenas</small></div><i>→</i><div>04 <b>Prévia 3D</b><small>Revisar animação</small></div></div>
+      <div class="sectionhead"><h2>Atividade recente</h2><button class="link" data-go="render">Ver produção →</button></div><div id="recentJobs" class="empty">Ainda não há episódios. Crie o primeiro para começar.</div>
     </section>
-    <section id="projects" class="view hidden">
-      <div class="sectionhead"><h2>Projetos</h2><button class="primary" data-go="new">＋ Novo</button></div>
-      <article class="projectcard"><div class="projectthumb">❄ ✦</div><div><b>Natal: A Ordem dos Guardiões</b><p class="muted">Episódio 1 · O Último Fragmento</p><span class="tag">Projeto de demonstração</span></div></article>
-    </section>
+    <section id="projects" class="view hidden"><div class="sectionhead"><h2>Projetos</h2><button class="primary" data-go="new">＋ Novo</button></div><div id="projectList" class="empty">Seus projetos aparecerão aqui.</div></section>
     <section id="new" class="view hidden">
-      <div class="formcard">
-        <span class="eyebrow">NOVA PRODUÇÃO</span><h2>Transforme seu roteiro em cenas</h2>
-        <label>Nome do projeto<input id="project" value="Natal: A Ordem dos Guardiões"></label>
-        <label>Nome do episódio<input id="episode" value="O Último Fragmento"></label>
-        <label>Roteiro / descrição das cenas<textarea id="script" rows="7" placeholder="Cole o roteiro aqui. Descreva as cenas, ações e falas...">Cena 1 — A Queda em Noélia: Nicolau está ajoelhado nas ruínas de uma cidadela durante uma nevasca. Correntes de gelo o prendem. Um fragmento dourado brilha em seu peito.</textarea></label>
-        <div class="two">
-          <label>Formato<select id="format"><option value="9:16">Vertical 9:16</option><option value="16:9">Horizontal 16:9</option></select></label>
-          <label>Qualidade inicial<select id="quality"><option value="preview">Preview econômico</option><option value="standard">Padrão</option><option value="high">Alta (mais cara)</option></select></label>
+      <div class="formcard"><span class="eyebrow">NOVA PRODUÇÃO</span><h2>Monte seu episódio</h2>
+        <div class="stephead"><span class="stepnum">01</span><div><b>Roteiro</b><small>Escreva a história e aprove antes de continuar.</small></div></div>
+        <label>Nome do projeto<input id="project" value="Meu universo 3D" maxlength="80"></label>
+        <label>Nome do episódio<input id="episode" value="Episódio 01" maxlength="80"></label>
+        <label>Roteiro / descrição das cenas<textarea id="script" rows="6" placeholder="Cole o roteiro aqui. Separe cenas por parágrafos ou escreva Cena 1, Cena 2..." ></textarea></label>
+        <div class="two"><label>Formato<select id="format"><option value="9:16">Vertical 9:16</option><option value="16:9">Horizontal 16:9</option></select></label><label>Qualidade de prévia<select id="quality"><option value="preview">Equilibrada (recomendada)</option><option value="standard">Padrão</option><option value="high">Alta (mais exigente)</option></select></label></div>
+        <button id="approveScript" class="primary wide">✓ Aprovar roteiro e continuar</button><div id="scriptMessage" class="message"></div>
+        <div id="audioStep" class="workflow-step locked"><div class="stephead"><span class="stepnum">02</span><div><b>Importar sua narração</b><small>O áudio enviado será a referência de duração. Sua voz original será preservada.</small></div></div>
+          <label class="uploadbox"><span class="uploadicon">♫</span><b>Selecionar áudio MP3 ou WAV</b><small>Até 50 MB. O arquivo fica no dispositivo.</small><input id="audioFile" type="file" accept="audio/mpeg,audio/mp3,audio/wav,audio/x-wav,.mp3,.wav" disabled></label>
+          <div id="audioInfo" class="audio-info hidden"></div><audio id="audioPlayer" controls class="audio-player hidden"></audio>
+          <button id="analyzeAudio" class="secondary wide" disabled>Analisar duração e criar timeline</button><div id="audioMessage" class="message"></div>
         </div>
-        <p class="hint">Na versão inicial, o painel cria um trabalho de demonstração. A conexão com provedores de IA e servidores Blender será ativada quando você configurar as credenciais e a infraestrutura.</p>
-        <button id="createJob" class="primary wide">✦ Planejar produção</button><div id="formMessage" class="message"></div>
+        <div id="timelineStep" class="workflow-step locked"><div class="stephead"><span class="stepnum">03</span><div><b>Editor de timeline</b><small>Organize cenas, duração e ordem. O cursor controla a prévia 3D.</small></div></div>
+          <div class="editor-layout">
+            <div class="preview-panel"><div class="preview-top"><b>Prévia 3D</b><span id="engineStatus" class="engine-pill">Iniciando motor…</span></div><div id="sceneViewport" class="scene-viewport"><div class="engine-fallback">Carregando cena 3D…</div></div><div class="preview-controls"><button id="playTimeline" class="primary">▶ Reproduzir</button><button id="pauseTimeline" class="secondary">Ⅱ Pausar</button><span id="playTime" class="muted">00:00 / 00:00</span></div></div>
+            <div class="timeline-panel"><div class="timeline-toolbar"><b>Sequência de cenas</b><button id="addScene" class="secondary">＋ Adicionar cena</button></div><div id="timelineEditor"></div><div id="sceneInspector" class="scene-inspector"><p class="muted">Selecione uma cena para editar.</p></div><div class="timeline-actions"><label>Posição do cursor<input id="playhead" type="range" min="0" max="100" value="0" disabled></label><div class="message" id="timelineMessage">Envie e analise o áudio para gerar as cenas iniciais.</div></div></div>
+          </div>
+          <button id="approveTimeline" class="primary wide" disabled>✓ Aprovar timeline e preparar prévia</button>
+        </div>
+        <div id="previewStep" class="workflow-step locked"><div class="stephead"><span class="stepnum">04</span><div><b>Prévia sincronizada</b><small>Reproduza os primeiros 10 segundos com áudio e animação.</small></div></div><div id="syncSummary" class="sync-summary">Aprove a timeline para liberar a prévia.</div><button id="previewButton" class="secondary wide" disabled>▶ Reproduzir prévia de 10 segundos</button><button id="approvePreview" class="primary wide" disabled>✓ Aprovar prévia</button><div id="previewMessage" class="message"></div></div>
+        <div id="finalStep" class="workflow-step locked"><div class="stephead"><span class="stepnum">05</span><div><b>Produção final</b><small>Etapa preparada para futura exportação de vídeo.</small></div></div><div id="finalStatus" class="sync-summary">Aguardando aprovação da prévia.</div><button id="finalizeJob" class="primary wide" disabled>Solicitar render final</button><div id="finalMessage" class="message"></div></div>
       </div>
     </section>
-    <section id="render" class="view hidden">
-      <div class="sectionhead"><h2>Fila de produção</h2><button id="refresh" class="secondary">Atualizar</button></div>
-      <div id="jobs" class="empty">Carregando trabalhos...</div>
-    </section>
-    <section id="settings" class="view hidden">
-      <div class="formcard"><span class="eyebrow">CONFIGURAÇÃO</span><h2>Conexões e custos</h2>
-      <div class="setting"><b>Modo de execução</b><span class="tag">Demonstração local</span><p>O painel funciona sem chaves de API. Nenhum serviço pago é chamado nesta versão.</p></div>
-      <div class="setting"><b>Seleção automática de IA</b><p>Planejada para escolher provedores por tarefa, preço, qualidade e disponibilidade.</p></div>
-      <div class="setting"><b>Blender remoto</b><p>O backend já possui um ponto de integração para enviar jobs a um worker Blender. É necessário configurar um servidor de renderização antes de renderizar cenas reais.</p></div>
-      <div class="setting"><b>Segurança</b><p>Chaves de API devem ficar somente no servidor, nunca no navegador ou no tablet.</p></div>
-      </div>
-    </section>
-    <footer>AI Animation Studio · Protótipo v1 · Feito para telas touch</footer>
+    <section id="render" class="view hidden"><div class="sectionhead"><h2>Produção</h2><button id="refresh" class="secondary">Atualizar</button></div><div id="jobs" class="empty">Nenhum episódio criado.</div></section>
+    <section id="settings" class="view hidden"><div class="formcard"><span class="eyebrow">CONFIGURAÇÃO</span><h2>Arquitetura do estúdio</h2><div class="setting"><b>Motor 3D</b><p>Three.js com WebGL, executado diretamente no navegador. Esta primeira cena usa um personagem geométrico demonstrativo; modelos GLB/GLTF serão adicionados na próxima etapa.</p></div><div class="setting"><b>Timeline</b><p>As cenas são organizadas localmente, com duração e ordem editáveis. A sincronização usa a duração real do áudio importado.</p></div><div class="setting"><b>Armazenamento</b><p>Roteiros e metadados ficam no armazenamento local. Áudios são guardados no IndexedDB do navegador. Faça cópias dos arquivos originais.</p></div><div class="setting"><b>Exportação</b><p>A prévia 3D está ativa. A exportação MP4 ainda não está implementada; será adicionada depois de validar desempenho e compatibilidade no tablet.</p></div><div class="setting"><b>Privacidade</b><p>O áudio não é enviado para servidor nesta versão. O motor Three.js é carregado de uma CDN quando há internet.</p></div></div></section>
+    <footer>AI Animation Studio · Timeline + Three.js · Protótipo browser</footer>
   </main>
 </div>
-<script src="app.js"></script>
+<script src="editor/timeline.js"></script><script src="app.js"></script><script type="module" src="engine/three-engine.js"></script>
 </body></html>
