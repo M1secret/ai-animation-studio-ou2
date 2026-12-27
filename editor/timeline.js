@@ -6,11 +6,6 @@ const TimelineEditor = (() => {
 
   const $ = id => document.getElementById(id);
 
-  function notify() {
-    onChange(getScenes());
-    render();
-  }
-
   function getScenes() {
     return scenes.map(scene => ({ ...scene }));
   }
@@ -22,11 +17,16 @@ const TimelineEditor = (() => {
     );
   }
 
+  function notify() {
+    render();
+    onChange(getScenes());
+  }
+
   function init(options = {}) {
     scenes = (options.scenes || []).map(scene => ({
       name: scene.name || 'Nova cena',
       action: scene.action || '',
-      duration: Number(scene.duration) || 5
+      duration: Math.max(1, Number(scene.duration) || 5)
     }));
 
     onChange = options.onChange || (() => {});
@@ -50,7 +50,10 @@ const TimelineEditor = (() => {
     if (scenes.length <= 1) return;
 
     scenes.splice(index, 1);
-    selectedIndex = Math.max(0, Math.min(selectedIndex, scenes.length - 1));
+    selectedIndex = Math.max(
+      0,
+      Math.min(selectedIndex, scenes.length - 1)
+    );
 
     notify();
   }
@@ -82,6 +85,31 @@ const TimelineEditor = (() => {
     notify();
   }
 
+  function saveCurrentScene() {
+    const scene = scenes[selectedIndex];
+    if (!scene) return;
+
+    const name = $('editSceneName')?.value.trim();
+    const action = $('editSceneAction')?.value.trim();
+    const duration = $('editSceneDuration')?.value;
+
+    scene.name = name || `Cena ${selectedIndex + 1}`;
+    scene.action = action || '';
+    scene.duration = Math.max(
+      1,
+      Math.min(120, Number(duration) || 1)
+    );
+
+    notify();
+  }
+
+  function selectScene(index) {
+    if (!scenes[index]) return;
+
+    selectedIndex = index;
+    render();
+  }
+
   function render() {
     const container = $('timelineScenes');
     const editor = $('sceneEditor');
@@ -95,6 +123,7 @@ const TimelineEditor = (() => {
         '<div class="empty">Nenhuma cena adicionada.</div>';
 
       if (editor) editor.innerHTML = '';
+      renderDuration();
       return;
     }
 
@@ -142,8 +171,7 @@ const TimelineEditor = (() => {
           return;
         }
 
-        selectedIndex = index;
-        render();
+        selectScene(index);
       });
 
       container.appendChild(card);
@@ -155,10 +183,9 @@ const TimelineEditor = (() => {
 
   function renderEditor() {
     const editor = $('sceneEditor');
-
-    if (!editor || !scenes[selectedIndex]) return;
-
     const scene = scenes[selectedIndex];
+
+    if (!editor || !scene) return;
 
     editor.innerHTML = `
       <h3>Editar cena ${selectedIndex + 1}</h3>
@@ -182,28 +209,12 @@ const TimelineEditor = (() => {
         value="${Number(scene.duration)}"
       >
 
-      <button type="button" id="saveScene">Salvar alterações</button>
+      <button type="button" id="saveScene">
+        Salvar alterações
+      </button>
     `;
 
-    $('saveScene').addEventListener('click', () => {
-      updateScene(
-        selectedIndex,
-        'name',
-        $('editSceneName').value.trim() || `Cena ${selectedIndex + 1}`
-      );
-
-      updateScene(
-        selectedIndex,
-        'action',
-        $('editSceneAction').value.trim()
-      );
-
-      updateScene(
-        selectedIndex,
-        'duration',
-        $('editSceneDuration').value
-      );
-    });
+    $('saveScene').addEventListener('click', saveCurrentScene);
   }
 
   function renderDuration() {
